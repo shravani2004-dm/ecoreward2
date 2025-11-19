@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoReward | Your Disposal ID</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Re-apply the initial glassmorphism styles to the body of this file */
+        body {
+            /* Keep the body styles from your initial glassmorphism CSS here */
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #202020;
+            overflow: hidden;
+        }
+        /* You will need the .circle1, .circle2, .glass-container styles from style.css */
+
+        .qr-section {
+            padding: 20px 0;
+            text-align: center;
+            color: #ffffff;
+        }
+        #qrcode-container {
+            padding: 10px;
+            background-color: white;
+            display: inline-block;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .qr-section h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        .qr-note {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 15px;
+        }
+        .btn-continue {
+            margin-top: 30px;
+            background-color: #00f2fe;
+            color: #202020;
+            font-weight: 600;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-continue:hover {
+             background-color: #4facfe;
+        }
+        /* Styles to make the button colors match the image */
+        #gotoDashboardBtn {
+            background-color: #4facfe; /* Blue color */
+        }
+        #logoutBtn {
+            background-color: #ff4d4d !important; /* Red color */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="circle1"></div>
+    <div class="circle2"></div>
+
+    <div class="glass-container">
+        <div class="qr-section">
+            <h1>Your Unique Disposal ID</h1>
+            <p>Welcome, <span id="user-display-email" style="color: #00f2fe; font-weight: 600;"></span>!</p>
+            
+            <div id="qrcode-container">
+                <!-- QR Code will render here -->
+            </div>
+            
+            <p class="qr-note">Scan this code at the smart vehicle to deposit waste.</p>
+            
+            <!-- BUTTON: Changed ID to reflect image style better -->
+            <button class="btn-continue" id="gotoDashboardBtn">Go to Main Dashboard</button>
+            <button class="btn-continue" id="logoutBtn" style="background-color: #ff4d4d; margin-left: 10px;">Logout</button>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

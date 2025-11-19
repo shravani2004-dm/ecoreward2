@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoReward | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Top Header Bar -->
+        <div class="mobile-header">
+            <span style="font-size: 20px;">Dashboard</span>
+            <button id="logoutBtn" class="logout-btn" style="margin-left: auto;"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+
+        <div class="content-area">
+            
+            <!-- User Welcome -->
+            <div class="user-welcome-area">
+                <h2>Hello, <span id="user-display-name">User</span>!</h2>
+                <span class="level-badge" id="user-level-badge">Level 1</span>
+            </div>
+
+            <!-- Total Points Card (Step 3: Dashboard) -->
+            <div class="card points-card">
+                <div class="card-title">Current Points Balance</div>
+                <div id="points-available">0</div>
+                <div class="points-total-earned">
+                    Total Earned: <span id="total-earned-points">0</span> PTS 
+                </div>
+            </div>
+
+            <!-- Scan QR Button (CTA) -->
+            <a href="qrcode.html" class="scan-button">
+                <i class="fas fa-qrcode"></i> Scan for Disposal
+            </a>
+
+            <!-- Segregation Metrics (Step 5: Analysis Summary) -->
+            <div class="card">
+                <div class="card-title">Segregation Metrics (Lifetime)</div>
+                <div class="segregation-grid">
+                    <div class="waste-metric wet">
+                        <div class="value" id="wet-waste-kg">0.0</div>
+                        <div class="label">Wet Waste (kg)</div>
+                    </div>
+                    <div class="waste-metric dry">
+                        <div class="value" id="dry-waste-kg">0.0</div>
+                        <div class="label">Dry Waste (kg)</div>
+                    </div>
+                    <div class="waste-metric ewaste">
+                        <div class="value" id="ewaste-kg">0.0</div>
+                        <div class="label">E-Waste (kg)</div>
+                    </div>
+                </div>
+                <p style="font-size: 12px; text-align: center; color: #777;">Segregation Accuracy: <span id="segregation-accuracy">0%</span></p>
+            </div>
+            
+            <!-- Latest Activity/History (Dashboard) -->
+            <div class="card">
+                <div class="card-title">Latest Collections</div>
+                <ul id="latest-collection-list" class="list-unstyled">
+                    <li style="font-size: 14px; color: #777;">No recent activity.</li>
+                </ul>
+                <button class="btn-secondary" onclick="window.location.href='analysis.html'" style="width: 100%; margin-top: 10px;">View Full Analysis</button>
+            </div>
+
+            <!-- Rewards Section (Step 6: Rewards Voucher) -->
+            <div class="card" id="rewards-section">
+                <div class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
+                    Available Rewards
+                    <span style="font-size: 12px; color: #FF9800;">10 PTS = 1 Unit</span>
+                </div>
+                <p style="font-size: 14px; color: #555; margin-bottom: 15px;">Redeem points for bills or shopping vouchers.</p>
+
+                <div class="form-group">
+                    <label for="reward-type">Select Reward</label>
+                    <select id="reward-type">
+                        <option value="Electricity">Electricity Bill Credit</option>
+                        <option value="Water">Water Bill Discount</option>
+                        <option value="Shopping">Local Shopping Voucher</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="redemption-amount">Redemption Units (1 unit = 10 pts)</label>
+                    <input type="number" id="redemption-amount" placeholder="Enter units (e.g., 50)" min="1">
+                </div>
+
+                <button id="redeem-btn" class="btn-primary" style="background-color: #FF9800; width: 100%;">Redeem <span id="points-required">0</span> Points</button>
+                <p id="redemption-status" class="status-message" style="margin-top: 10px;"></p>
+            </div>
+
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="mobile-nav-footer">
+            <a href="dashboard.html" class="nav-item active"><i class="fas fa-home"></i> Home</a>
+            <a href="#" onclick="window.location.href='analysis.html'" class="nav-item"><i class="fas fa-chart-line"></i> Analysis</a>
+            <a href="#" onclick="document.getElementById('rewards-section').scrollIntoView({ behavior: 'smooth' });" class="nav-item"><i class="fas fa-gifts"></i> Rewards</a>
+            <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

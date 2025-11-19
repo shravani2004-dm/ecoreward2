@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoReward | Waste Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Specific styles for the analysis page */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .impact-metric {
+            background-color: #f7f7f7;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .impact-metric .value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4CAF50;
+        }
+        .impact-metric .label {
+            font-size: 12px;
+            color: #777;
+        }
+        .collection-history table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .collection-history th, .collection-history td {
+            padding: 10px 5px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .collection-history th {
+            font-weight: 600;
+            color: #666;
+        }
+        .collection-history tr:last-child td {
+            border-bottom: none;
+        }
+        .waste-type-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-wet { background-color: #E8F5E9; color: #388E3C; }
+        .badge-dry { background-color: #E3F2FD; color: #1565C0; }
+        .badge-e { background-color: #FFFDE7; color: #FFB300; }
+        .badge-unsegregated { background-color: #FFEBEE; color: #D32F2F; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Top Header Bar -->
+        <div class="mobile-header">
+            <span style="font-size: 20px;">Waste Analysis</span>
+            <a href="dashboard.html" style="margin-left: auto; color: #4CAF50; text-decoration: none;"><i class="fas fa-arrow-left"></i> Back</a>
+        </div>
+
+        <div class="content-area">
+            
+            <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 20px;">Your Environmental Impact</h3>
+
+            <!-- Environmental Impact Grid -->
+            <div class="impact-grid">
+                <div class="impact-metric" style="border-left-color: #66BB6A;">
+                    <div class="value" id="co2-saved-kg">0.0</div>
+                    <div class="label">CO2 Saved (kg)</div>
+                </div>
+                <div class="impact-metric" style="border-left-color: #2196F3;">
+                    <div class="value" id="water-saved-l">0</div>
+                    <div class="label">Water Saved (L)</div>
+                </div>
+            </div>
+
+            <!-- Full Collection History Table -->
+            <div class="card collection-history">
+                <div class="card-title" style="font-size: 18px;">Detailed Disposal History</div>
+                <table id="collection-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th style="text-align: right;">Weight (kg)</th>
+                            <th style="text-align: right;">Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be inserted here by app.js -->
+                        <tr><td colspan="4" style="text-align: center; color: #aaa;">Loading history...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="mobile-nav-footer">
+            <a href="dashboard.html" class="nav-item"><i class="fas fa-home"></i> Home</a>
+            <a href="analysis.html" class="nav-item active"><i class="fas fa-chart-line"></i> Analysis</a>
+            <a href="#" onclick="window.location.href='dashboard.html#rewards-section';" class="nav-item"><i class="fas fa-gifts"></i> Rewards</a>
+            <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

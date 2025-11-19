@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoReward Profile Settings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Top Header Bar -->
+        <div class="mobile-header">
+            <span style="font-size: 20px;">Profile</span>
+            <button id="logoutBtn" class="logout-btn" style="margin-left: auto;"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+
+        <div class="profile-content-area">
+            
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar-circle">
+                    <i class="fas fa-user"></i>
+                    <i class="fas fa-camera camera-icon"></i>
+                </div>
+                <div class="profile-name" id="profile-full-name">Shravani More</div>
+                <span class="level-badge">Level 1</span>
+            </div>
+
+            <!-- Profile Stats Bar (Total Points, kg Sorted, Badges) -->
+            <div class="profile-stats-bar">
+                <div class="stat-item">
+                    <div class="value" id="profile-total-points">0</div>
+                    <div class="label">Total Points</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value" id="profile-kg-sorted">0.0</div>
+                    <div class="label">kg Sorted</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value" id="profile-badges">0</div>
+                    <div class="label">Badges</div>
+                </div>
+            </div>
+
+            <!-- Personal Information Card -->
+            <div class="personal-info-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3 style="font-size: 18px; font-weight: 600; margin: 0;">Personal Information</h3>
+                    <button style="background: none; border: none; color: #4CAF50; cursor: pointer; font-size: 14px;"><i class="fas fa-edit"></i></button>
+                </div>
+
+                <div class="info-row">
+                    <i class="fas fa-user"></i>
+                    <div class="detail-label">Full Name</div>
+                    <div class="detail-value" id="profile-display-name">Shravani More</div>
+                </div>
+                
+                <div class="info-row">
+                    <i class="fas fa-envelope"></i>
+                    <div class="detail-label">Email</div>
+                    <div class="detail-value" id="profile-email">shravaniedmore@gmail.com</div>
+                </div>
+
+                <div class="info-row">
+                    <i class="fas fa-phone"></i>
+                    <div class="detail-label">Phone</div>
+                    <div class="detail-value" id="profile-phone">9156208448</div>
+                </div>
+                
+                <div class="info-row">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div class="detail-label">Member Since</div>
+                    <div class="detail-value" id="profile-member-since">November 2025</div>
+                </div>
+            </div>
+            
+            <!-- DEBUG/ADMIN PANEL FOR PROJECT DEMO -->
+            <div class="debug-panel">
+                <h4><i class="fas fa-bug"></i> Project Debug / Registered Users</h4>
+                <p style="font-size: 12px; color: #FF5722; margin-bottom: 10px;">*Security Warning: For project demo only. Displays all registered user emails from Firebase Firestore.</p>
+                <ul id="user-list-debug">
+                    <li>Loading user data...</li>
+                </ul>
+            </div>
+            <!-- END DEBUG PANEL -->
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="mobile-nav-footer">
+            <a href="dashboard.html" class="nav-item"><i class="fas fa-home"></i> Home</a>
+            <a href="#" class="nav-item"><i class="fas fa-chart-line"></i> Activity</a>
+            <a href="#" class="nav-item"><i class="fas fa-gifts"></i> Rewards</a>
+            <a href="profile.html" class="nav-item active"><i class="fas fa-user"></i> Profile</a>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

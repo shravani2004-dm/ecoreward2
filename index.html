@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoReward | Your Disposal ID</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Ensures the dark theme and center alignment from index.html is maintained */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Using the same background as index.html */
+            background: linear-gradient(135deg, #1c1c1c 0%, #303030 100%); 
+            overflow: hidden;
+        }
+
+        /* QR Section Specific Styles to match screenshot */
+        .glass-container {
+            padding: 40px;
+            width: 350px;
+            text-align: center;
+            color: #ffffff; 
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            /* Darker, opaque glass effect for better contrast */
+            background: rgba(30, 30, 30, 0.7); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+        
+        .qr-section h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            /* Title as seen in screenshot */
+            font-weight: 700; 
+        }
+        .qr-welcome {
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+        #user-display-email {
+            /* Highlighted email style */
+            color: #00f2fe; 
+            font-weight: 600;
+        }
+        
+        /* Inner Card Styles (Current Points and QR ID) to match screenshot */
+        .inner-card {
+            background: rgba(0, 0, 0, 0.4); 
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .points-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: #38c172; /* Green accent for points */
+        }
+        
+        #qrcode-container {
+            padding: 10px;
+            background-color: white;
+            display: inline-block;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .qr-note {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 15px;
+        }
+        .btn-continue {
+            margin-top: 30px;
+            background-color: #00f2fe;
+            color: #202020;
+            font-weight: 600;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-continue:hover {
+             background-color: #4facfe;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-container">
+        <div class="qr-section">
+            <h1 style="font-size: 32px;">User Dashboard</h1>
+            
+            <p class="qr-welcome">Welcome, <span id="user-display-email"></span>!</p>
+            
+            <!-- Current Points Card (Matches screenshot layout) -->
+            <div class="inner-card">
+                <div style="font-size: 16px; margin-bottom: 8px;">Current Points</div>
+                <div class="points-value" id="points-available">1,450</div>
+            </div>
+
+            <!-- QR Code Card (Matches screenshot layout) -->
+            <div class="inner-card" style="padding: 30px 20px;">
+                <h2 style="font-size: 20px; margin-bottom: 15px; font-weight: 600;">Your Disposal ID</h2>
+                
+                <div id="qrcode-container"></div>
+                
+                <p class="qr-note">Scan this code at the smart vehicle to deposit waste.</p>
+            </div>
+            
+            <button class="btn-continue" id="continueBtn">Go to Main Dashboard</button>
+            <button class="btn-continue" id="logoutBtn" style="background-color: #ff4d4d; margin-left: 10px;">Logout</button>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
